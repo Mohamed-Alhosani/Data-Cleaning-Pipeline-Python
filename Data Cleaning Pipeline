@@ -1,0 +1,64 @@
+# Data Cleaning Pipeline — Python
+
+## Overview
+
+This project is an automated data cleaning and preprocessing pipeline built in Python. It is designed to handle the messy, inconsistent datasets commonly encountered in financial services environments, where data arrives from multiple sources in varying formats.
+
+---
+
+## Business Problem
+
+Raw financial data is rarely clean. In banking and BI contexts, analysts often spend 60 to 80 percent of their time cleaning data before any analysis can begin. This pipeline automates the most repetitive and error-prone parts of that process, reducing preparation time and improving data quality consistency.
+
+---
+
+## What the Pipeline Does
+
+1. **Ingests raw CSV or Excel files** from a specified input folder
+2. **Detects and handles missing values** using configurable strategies (fill, drop, or flag)
+3. **Standardizes column names** by stripping whitespace and applying consistent formatting
+4. **Removes duplicate records** based on configurable key columns
+5. **Validates data types** and converts columns to their correct formats (dates, numeric, categorical)
+6. **Flags outliers** in numeric columns using interquartile range (IQR) detection
+7. **Exports a clean dataset** ready for analysis or Power BI import
+
+---
+
+## Tools and Libraries Used
+
+| Tool | Purpose |
+|---|---|
+| Python 3 | Core programming language |
+| pandas | Data manipulation and cleaning |
+| numpy | Numerical operations and outlier detection |
+| os / glob | File handling and batch processing |
+
+---
+
+## Sample Workflow
+
+```python
+import pandas as pd
+from pipeline import clean_dataset
+
+df = pd.read_csv("raw_financial_data.csv")
+clean_df = clean_dataset(df)
+clean_df.to_csv("cleaned_output.csv", index=False)
+```
+
+---
+
+## Skills Demonstrated
+
+- Python scripting for data engineering tasks
+- pandas data wrangling (merge, fillna, drop_duplicates, astype)
+- Building reusable, modular code functions
+- Translating a real business pain point into an automated solution
+
+---
+
+## About the Author
+
+Mohamed Alhosani — BSc Computational Systems (Data Science and AI), Zayed University. Bedaya Trainee at First Abu Dhabi Bank.
+
+[LinkedIn](https://www.linkedin.com/in/mohamed-alhosani)
